@@ -1,0 +1,143 @@
+%%{init: {"theme": "base", "flowchart": {"curve": "basis", "nodeSpacing": 28, "rankSpacing": 46}, "themeVariables": {"fontFamily": "Segoe UI, Hanken Grotesk, sans-serif", "fontSize": "14px", "lineColor": "#8f5532", "primaryColor": "#E3DCD2", "primaryTextColor": "#100C0D", "primaryBorderColor": "#013328", "clusterBkg": "#f6f2ec", "clusterBorder": "#013328", "edgeLabelBackground": "#ffffff", "tertiaryColor": "#f6f2ec"}}}%%
+flowchart TB
+
+  %% ---------------------------------------------------------------- inputs
+  subgraph UP["Upstream: fyp research repo (read-only)"]
+    direction LR
+    SC["scenario.py<br/>5U_A users, positions, fading"]
+    SNR["required_snr_values.json<br/>per-user SNR targets"]
+    CFG["config.py numbers<br/>copied, never imported"]
+  end
+
+  %% ---------------------------------------------------------------- model + data
+  subgraph MODEL["Wireless model and frozen data  (backend/qris)"]
+    direction TB
+    RIS["ris_core.py<br/>channels h_d, H, h_1 (seeded)<br/>Adam phase optimiser, gains g,<br/>required power and SNR formulas"]
+    CB["codebook.py<br/>automated codebook generator<br/>specialist / pair / compromise"]
+    INST["instance.py<br/>power matrix P[k,r], offset delta 67.5 dB,<br/>feasibility vs 45 dBm cap, cost c"]
+    NPZ[("data/instance_main.npz  13 qubits<br/>data/instance_tiny.npz  9 qubits")]
+    RIS --> INST --> NPZ
+    CB -. "dynamic scenarios" .-> RIS
+  end
+
+  UP --> RIS
+
+  %% ---------------------------------------------------------------- problem
+  QUBO["qubo.py  QuadraticProgram<br/>binary vars: serve q[k,r], drop, slot u[r]<br/>penalty rule A = B = 0.225<br/>decode + own validity check (q only if slot u)"]
+  NPZ --> QUBO
+
+  %% ---------------------------------------------------------------- solvers
+  subgraph SOLVE["Solvers"]
+    direction TB
+    subgraph QPART["Quantum  (quantum.py)"]
+      direction TB
+      QAOA["QAOA  reps 1 to 3<br/>qiskit-optimization 0.7<br/>COBYLA, CVaR alpha 0.05<br/>Aer SamplerV2, 1024 shots"]
+      CIRC["Circuit facts<br/>depth, 2-qubit gates (19 / 38 / 57)"]
+      NOISE["Noisy run (tiny)<br/>AerSimulator.from_backend<br/>FakeSherbrooke, 45 ECR gates"]
+      QAOA --- CIRC
+      QAOA --> NOISE
+    end
+    subgraph CPART["Classical  (classical.py, router.py)"]
+      direction TB
+      EXACT["Exact references<br/>brute force 2^n, NumPyMinimumEigensolver,<br/>open-set enumeration"]
+      HEUR["Heuristics and controls<br/>greedy, simulated annealing,<br/>random (equal budget, constraint-aware)"]
+      BASE["Baselines<br/>best single pattern,<br/>repo single phase vector"]
+      MILP["HiGHS MILP<br/>scipy.optimize.milp"]
+    end
+  end
+  QUBO --> QAOA
+  QUBO --> EXACT
+  QUBO --> HEUR
+  INST --> BASE
+  INST --> MILP
+
+  %% ---------------------------------------------------------------- control plane
+  subgraph CTRL["Network-control workflow"]
+    direction TB
+    AGENT["agent_tool.py<br/>schedule_ris_network_tool<br/>LangGraph / OpenAI tool schema"]
+    CONTRACT["contract.py<br/>Decision Contract v1.0.0<br/>typed request and response"]
+    EVT["events.py<br/>DynamicEventManager<br/>3 users to 4 to 5, re-schedule"]
+    ROUTER{"router.py<br/>solver router"}
+    VER["Independent SNR verification<br/>recomputed from raw channels"]
+    AUDIT[("audit.py<br/>results/audit_log.jsonl")]
+    AGENT --> CONTRACT --> ROUTER
+    EVT --> ROUTER
+    ROUTER -- "up to 15 qubits" --> QAOA
+    ROUTER -- "over 15 qubits" --> MILP
+    ROUTER -. "timeout / invalid: fallback" .-> EXACT
+    ROUTER --> VER --> AUDIT
+  end
+  CB -.-> EVT
+  CB -.-> AGENT
+
+  %% ---------------------------------------------------------------- experiments
+  subgraph EXP["Experiments and reproduction"]
+    direction TB
+    EVAL["evaluate.py<br/>p sweep, CVaR vs mean, 5 seeds,<br/>mu sweep, noisy run"]
+    SCR["scripts/<br/>run_20seeds, shot_budget_curve,<br/>angle_transfer, unfiltered_scan,<br/>scaling_milp, scan_instances"]
+    REP["reproduce.py<br/>standalone, about 20 s"]
+    RES[("results/<br/>eval_main.json, eval_tiny.json,<br/>eval_20seeds_main.json,<br/>reproduce_summary.png")]
+    EVAL --> RES
+    SCR --> RES
+    REP --> RES
+  end
+  QAOA --> EVAL
+  EXACT --> EVAL
+  HEUR --> EVAL
+  BASE --> EVAL
+  NPZ --> SCR
+
+  %% ---------------------------------------------------------------- API
+  subgraph API["backend/app.py  FastAPI :8000"]
+    direction TB
+    R1["REST  /api/health, instance, formulation,<br/>baselines, results, verify"]
+    R2["Live QAOA  POST /api/qaoa/run<br/>GET /api/qaoa/{job}/events  (SSE)"]
+    R3["Workflow  /api/workflow/<br/>schedule, events, audit, agent/call,<br/>contract/schema"]
+    R4["POST /api/explain"]
+    ST["Static  serves frontend/dist"]
+  end
+  RES --> R1
+  NPZ --> R1
+  QUBO --> R1
+  QAOA --> R2
+  CONTRACT --> R3
+  ROUTER --> R3
+  AUDIT --> R3
+
+  LLM["explain.py to LM Studio<br/>localhost:1234/v1<br/>qwen3-4b / qwen3-8b<br/>template text fallback"]
+  R4 --> LLM
+
+  %% ---------------------------------------------------------------- frontend
+  subgraph FE["frontend  React 19, Vite, GSAP + Lenis"]
+    direction TB
+    LAND["Overview  #/<br/>hero surface, scroll scene,<br/>pipeline, numbers"]
+    SHOW["Showcase  #/showcase<br/>setup, formulation, comparison, limits"]
+    DEMO["Demo  #/demo<br/>live run, schedule views,<br/>SNR check, explanation"]
+    SHARED["shared  RisPanel (128 tiles), SceneMap,<br/>charts, useQaoa, scroll.ts"]
+    LAND --- SHARED
+    SHOW --- SHARED
+    DEMO --- SHARED
+  end
+  R1 --> FE
+  R2 == "SSE stream" ==> DEMO
+  R4 --> DEMO
+  ST --> FE
+
+  EXT["External agents / operators<br/>(not wired to the UI)"]
+  EXT -. "HTTP" .-> R3
+
+  TESTS["pytest  18 tests<br/>test_core, test_repo_reimplementation,<br/>test_workflow"]
+  TESTS -. "covers" .-> QUBO
+  TESTS -. "covers" .-> CTRL
+
+  %% ---------------------------------------------------------------- styling
+  classDef data fill:#013328,stroke:#CC8B65,color:#E3DCD2,stroke-width:1.5px
+  classDef quantum fill:#CC8B65,stroke:#8f5532,color:#100C0D,stroke-width:1.5px
+  classDef classic fill:#E3DCD2,stroke:#013328,color:#100C0D
+  classDef service fill:#100C0D,stroke:#CC8B65,color:#E3DCD2,stroke-width:1.5px
+  classDef ext fill:#ffffff,stroke:#8f5532,color:#100C0D,stroke-dasharray:4 3
+  class RIS,CB,INST,NPZ,SC,SNR,CFG,RES,AUDIT data
+  class QAOA,CIRC,NOISE quantum
+  class EXACT,HEUR,BASE,MILP,QUBO,ROUTER,CONTRACT,EVT,AGENT,VER,EVAL,SCR,REP classic
+  class R1,R2,R3,R4,ST,LLM,LAND,SHOW,DEMO,SHARED service
+  class EXT,TESTS ext

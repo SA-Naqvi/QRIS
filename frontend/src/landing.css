@@ -3,13 +3,16 @@
 .lhero-grid { max-width: 1360px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0,6fr) minmax(0,5fr); gap: clamp(28px,5vw,80px); align-items: end; }
 @media (max-width: 900px) { .lhero-grid { grid-template-columns: 1fr; } }
 .scene-track { position: relative; background: var(--soot); }
-.scene { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; padding: 72px clamp(18px,5vw,80px) 28px; overflow: hidden; }
-.scene-grid { max-width: 1360px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
-.scene-text { display: grid; gap: 22px; align-content: center; min-height: 380px; }
-.scene-title { font-size: clamp(1.9rem, 3.6vw, 3.1rem); max-width: 20ch; text-wrap: balance; animation: rise .6s cubic-bezier(.2,.7,.2,1); }
-.scene-body { color: var(--muted); font-size: 1.08rem; max-width: 40ch; animation: rise .6s .06s cubic-bezier(.2,.7,.2,1) both; }
+.scene { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; padding: clamp(50px, 7vh, 80px) clamp(18px, 5vw, 80px) clamp(20px, 3vh, 36px); overflow: hidden; }
+.scene-grid { max-width: 1360px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 70px); align-items: center; max-height: calc(100svh - clamp(70px, 10vh, 116px)); }
+.scene-text { display: grid; gap: clamp(14px, 2vh, 22px); align-content: center; min-height: 0; }
+.scene-title { font-size: clamp(1.6rem, 2.8vw, 2.6rem); max-width: 22ch; text-wrap: balance; animation: rise .6s cubic-bezier(.2,.7,.2,1); }
+.scene-body { color: var(--muted); font-size: clamp(0.95rem, 1.1vw, 1.05rem); max-width: 44ch; animation: rise .6s .06s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.scene-vis { display: grid; gap: 22px; }
+.scene-vis { display: grid; gap: clamp(10px, 1.8vh, 18px); align-content: center; max-height: 100%; justify-items: center; }
+.scene-vis svg { max-width: 100%; height: auto; }
+.scene-vis svg:first-child { max-height: clamp(130px, 25vh, 220px); }
+.scene-vis svg:last-child { max-height: clamp(160px, 32vh, 260px); }
 .scene-dots { display: flex; gap: 8px; }
 .scene-dots i { width: 26px; height: 3px; border-radius: 2px; background: rgba(227,220,210,.18); transition: background .3s; }
 .scene-dots i.past { background: rgba(204,139,101,.5); }
