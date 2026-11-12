@@ -150,6 +150,34 @@ def main():
 
     print(f"\n  >> Physical Link Budget Verification: {'ALL CHECKS PASSED' if all_passed else 'FAILED'}")
 
+    # 7. Decision Contract & Solver Router Verification
+    print("\n[Step 7/7] Decision Contract & Solver Router Production Verification...")
+    from qris.contract import ScheduleContractRequest, UserRequirement
+    from qris.router import route_schedule
+    from qris.events import DynamicEventManager
+
+    contract_req = ScheduleContractRequest(
+        request_id="reproduce_demo",
+        scenario_name="5U_A",
+        users=[
+            UserRequirement(user_id=1, coord=[0, 10, 1.5], required_snr_dB=100.0),
+            UserRequirement(user_id=2, coord=[5, 20, 1.5], required_snr_dB=75.0),
+            UserRequirement(user_id=3, coord=[-5, 15, 1.5], required_snr_dB=90.7),
+        ],
+        mu=0.10,
+        solver_preference="auto"
+    )
+    contract_resp = route_schedule(contract_req, inst)
+    print(f"  Decision Contract Version: {contract_resp.version} | Audit Hash: {contract_resp.audit_hash}")
+    print(f"  Solver Routed: {contract_resp.solver_used} ({contract_resp.solve_time_ms:.2f} ms)")
+    print(f"  Energy Savings: {contract_resp.energy_savings_pct:.1f}% vs baseline | Slots: {len(contract_resp.slots)}")
+
+    print("  Triggering Dynamic Mobility Lifecycle (User Arrival):")
+    ev2 = DynamicEventManager.execute_event("event_2", scenario_name="5U_A", mu=0.10)
+    print(f"    -> {ev2['event']['title']} (5 Users Active):")
+    print(f"       Router Delegated: {ev2['response']['solver_used']} (Qubits: {ev2['response']['qubits_required']})")
+    print(f"       Solve Time: {ev2['response']['solve_time_ms']:.2f} ms | Energy Saved: {ev2['response']['energy_savings_pct']:.1f}% | Verification: {'PASSED' if ev2['response']['verification']['all_passed'] else 'FAILED'}")
+
     # Break-even statement for mu
     print("\n" + "=" * 78)
     print("  μ RECONFIGURATION OVERHEAD BREAK-EVEN FINDING")

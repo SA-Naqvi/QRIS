@@ -220,6 +220,72 @@ def explain_ep(req: ExplainReq):
     return explain(sched, ctx, req.model)
 
 
+# ---------------------------------------------------------------- Network Workflow & Agentic Endpoints
+from qris.contract import ScheduleContractRequest, get_contract_schemas
+from qris.router import route_schedule
+from qris.events import DynamicEventManager
+from qris.audit import AuditLog
+from qris.agent_tool import schedule_ris_network_tool, SCHEDULE_RIS_TOOL_SCHEMA
+
+
+@app.get("/api/workflow/contract/schema")
+def contract_schema():
+    """Returns the formal version 1.0.0 JSON schema for the Decision Contract."""
+    return get_contract_schemas()
+
+
+@app.post("/api/workflow/schedule")
+def workflow_schedule(req: ScheduleContractRequest):
+    """Production decision contract endpoint: receives network requirements, routes to solver, returns verified schedule."""
+    inst = _inst("main" if len(req.users) <= 3 else "tiny")
+    return route_schedule(req, inst)
+
+
+@app.get("/api/workflow/events")
+def workflow_events():
+    """Returns dynamic mobility events manifest (Frame 0: 3U -> Frame 1: 4U -> Frame 2: 5U)."""
+    return DynamicEventManager.get_events_manifest()
+
+
+class TriggerEventReq(BaseModel):
+    event_id: str = "event_0"
+    scenario_name: str = "5U_A"
+    mu: float = 0.10
+
+
+@app.post("/api/workflow/events/trigger")
+def trigger_event(req: TriggerEventReq):
+    """Triggers event-driven dynamic re-scheduling (user arrivals/departures)."""
+    return DynamicEventManager.execute_event(req.event_id, req.scenario_name, req.mu)
+
+
+@app.get("/api/workflow/audit")
+def workflow_audit():
+    """Returns the persistent audit log history and cumulative metrics for operators."""
+    return {
+        "summary": AuditLog.get_summary(),
+        "history": AuditLog.get_history(limit=50)
+    }
+
+
+class AgentToolReq(BaseModel):
+    active_user_ids: list[int]
+    scenario_name: str = "5U_A"
+    mu: float = 0.10
+    solver_preference: str = "auto"
+
+
+@app.post("/api/workflow/agent/call")
+def agent_call(req: AgentToolReq):
+    """Tool invocation endpoint for LangGraph / autonomous network controller."""
+    return schedule_ris_network_tool(
+        active_user_ids=req.active_user_ids,
+        scenario_name=req.scenario_name,
+        mu_switching_cost=req.mu,
+        solver_preference=req.solver_preference
+    )
+
+
 # ---------------------------------------------------------------- static frontend (after `npm run build`)
 DIST = ROOT / "frontend" / "dist"
 if DIST.exists():

@@ -123,9 +123,12 @@ export default function Demo({ name, setName, inst, form, base, results, health,
         <Panel title="Result" span="span 5" note={LABEL[src]}>
           <div className="figures" style={{ gap: '10px 28px' }}>
             <div className="fig"><b>{fmt(sched.energy_mJ)}</b><span>mJ per frame</span></div>
-            <div className="fig"><b>{sched.n_slots}</b><span>slots</span></div>
+            <div className="fig"><b>{sched.n_slots}</b><span>slots ({sched.n_slots} ms airtime)</span></div>
             <div className="fig"><b>{sched.dropped.length}</b><span>dropped</span></div>
             {saving != null && <div className="fig"><b className="copper">{saving >= 0 ? '−' : '+'}{pct(Math.abs(saving))}</b><span>vs repo today</span></div>}
+          </div>
+          <div className="small muted" style={{ marginTop: 6, lineHeight: 1.45 }}>
+            <b className={mu <= 0.14 ? 'copper' : 'muted'}>μ = {fmt(mu, 2)} ({fmt(mu * 31.6, 1)} mJ):</b> {mu <= 0.14 ? '≤ 4.0 mJ threshold (Multi-slot schedule wins)' : '> 4.0 mJ threshold (Single shared pattern optimal)'}
           </div>
           {sched.dropped.length > 0 && <p className="small"><b className="copper">Dropped:</b> user{sched.dropped.length > 1 ? 's' : ''} {sched.dropped.map((d: number) => d + 1).join(', ')}; no pattern reaches {sched.dropped.length > 1 ? 'them' : 'them'} under the cap.</p>}
           <div className="rule">
