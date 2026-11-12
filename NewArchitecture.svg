@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Q-RIS system architecture</title>
+  <desc id="desc">Professional architecture diagram showing the Q-RIS request path from operator and network control through the FastAPI gateway, frozen RIS data, QUBO formulation, adaptive quantum or classical solver routing, independent verification, and the versioned schedule contract.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset="1" stop-color="#101b2d"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity="0.42"/>
+    </filter>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#fbbf24"/>
+    </marker>
+    <style>
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; letter-spacing: .3px; }
+      .subtitle { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .section { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; letter-spacing: 1.4px; }
+      .card-title { font: 700 15px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .card-text { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
+      .small { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .mono { font: 400 11px Consolas, 'Courier New', monospace; fill: #a5b4fc; }
+      .metric { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .label { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #64748b; letter-spacing: .8px; }
+      .panel { fill: #111d30; stroke: #2a3a51; stroke-width: 1.2; }
+      .card { fill: #16243a; stroke: #334865; stroke-width: 1.2; }
+      .inner { fill: #0e192a; stroke: #293d58; stroke-width: 1; }
+      .flow-blue { fill: none; stroke: #60a5fa; stroke-width: 2.4; marker-end: url(#arrow-blue); }
+      .flow-green { fill: none; stroke: #34d399; stroke-width: 2.4; marker-end: url(#arrow-green); }
+      .flow-amber { fill: none; stroke: #fbbf24; stroke-width: 2.2; marker-end: url(#arrow-amber); }
+      .flow-dashed { fill: none; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 6 6; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#background)"/>
+  <path d="M0 104 H1600" stroke="#24364e" stroke-width="1"/>
+  <rect x="0" y="0" width="1600" height="6" fill="url(#header)"/>
+
+  <g transform="translate(64 42)">
+    <text class="title">Q-RIS system architecture</text>
+    <text class="subtitle" y="27">Energy-aware RIS scheduling with quantum optimization, deterministic fallbacks, and independent physical verification</text>
+    <rect x="1220" y="-13" width="250" height="38" rx="19" fill="#10243a" stroke="#2e5577"/>
+    <circle cx="1242" cy="6" r="5" fill="#34d399"/>
+    <text x="1257" y="11" class="card-text">Qiskit 2.6  |  Aer  |  FastAPI</text>
+  </g>
+
+  <!-- Major boundaries -->
+  <text x="64" y="139" class="section">CONTROL PLANE</text>
+  <text x="424" y="139" class="section">DECISION ENGINE</text>
+  <text x="1228" y="139" class="section">TRUSTED OUTPUT</text>
+
+  <!-- Control plane -->
+  <g filter="url(#shadow)">
+    <rect class="panel" x="64" y="160" width="300" height="560" rx="16"/>
+    <rect x="64" y="160" width="300" height="5" rx="2.5" fill="#38bdf8"/>
+    <text x="88" y="198" class="card-title">Requests and presentation</text>
+    <text x="88" y="220" class="small">Operator-facing and network-facing entry points</text>
+
+    <rect class="card" x="88" y="248" width="252" height="132" rx="10"/>
+    <circle cx="112" cy="277" r="13" fill="#0c4a6e"/>
+    <text x="112" y="282" text-anchor="middle" class="card-title" fill="#7dd3fc">UI</text>
+    <text x="136" y="279" class="card-title">React dashboard</text>
+    <text x="104" y="306" class="card-text">Overview  /  Showcase  /  Demo</text>
+    <text x="104" y="327" class="card-text">Live QAOA progress over SSE</text>
+    <text x="104" y="348" class="card-text">Schedule, charts, SNR and explanation</text>
+    <text x="104" y="368" class="mono">frontend/src · Vite · TypeScript</text>
+
+    <rect class="card" x="88" y="404" width="252" height="132" rx="10"/>
+    <circle cx="112" cy="433" r="13" fill="#164e63"/>
+    <text x="112" y="438" text-anchor="middle" class="card-title" fill="#67e8f9">API</text>
+    <text x="136" y="435" class="card-title">FastAPI gateway</text>
+    <text x="104" y="462" class="card-text">REST resources and workflow endpoint</text>
+    <text x="104" y="483" class="card-text">Job lifecycle and event streaming</text>
+    <text x="104" y="504" class="card-text">CORS, validation, cached results</text>
+    <text x="104" y="524" class="mono">backend/app.py · REST + SSE</text>
+
+    <rect class="inner" x="88" y="570" width="252" height="108" rx="10"/>
+    <text x="104" y="597" class="card-title">Decision contract</text>
+    <text x="104" y="620" class="card-text">Versioned request: users, SNR, μ, solver</text>
+    <text x="104" y="641" class="card-text">Versioned response: slots, energy, status</text>
+    <text x="104" y="662" class="mono">contract.py · schema v1.0.0</text>
+  </g>
+
+  <!-- Decision engine boundary -->
+  <g filter="url(#shadow)">
+    <rect class="panel" x="424" y="160" width="760" height="560" rx="16"/>
+    <rect x="424" y="160" width="760" height="5" rx="2.5" fill="#818cf8"/>
+    <text x="452" y="198" class="card-title">Adaptive scheduling pipeline</text>
+    <text x="452" y="220" class="small">Frozen inputs make experiments reproducible; routing selects the smallest reliable solver</text>
+
+    <!-- Input/data -->
+    <rect class="card" x="452" y="250" width="214" height="190" rx="10"/>
+    <text x="472" y="280" class="card-title">1  Scenario + RIS model</text>
+    <text x="472" y="310" class="card-text">Channels: h_d, H, h_1</text>
+    <text x="472" y="331" class="card-text">Phase codebook e[r]</text>
+    <text x="472" y="352" class="card-text">Power matrix P[k,r]</text>
+    <text x="472" y="373" class="card-text">Feasibility and cost c[k,r]</text>
+    <rect class="inner" x="472" y="391" width="174" height="31" rx="6"/>
+    <text x="484" y="411" class="mono">data/instance_*.npz</text>
+
+    <!-- Formulation -->
+    <rect class="card" x="696" y="250" width="214" height="190" rx="10"/>
+    <text x="716" y="280" class="card-title">2  QUBO formulation</text>
+    <text x="716" y="310" class="card-text">Binary q[k,r], drop, u[r]</text>
+    <text x="716" y="331" class="card-text">Energy + switching cost μ</text>
+    <text x="716" y="352" class="card-text">Drop and activation penalties</text>
+    <text x="716" y="373" class="card-text">Decode and validity rules</text>
+    <rect class="inner" x="716" y="391" width="174" height="31" rx="6"/>
+    <text x="728" y="411" class="mono">qubo.py · Ising H</text>
+
+    <!-- Routing -->
+    <rect class="card" x="940" y="250" width="216" height="190" rx="10"/>
+    <text x="960" y="280" class="card-title">3  Solver routing</text>
+    <text x="960" y="310" class="card-text">NISQ-sized problem?</text>
+    <text x="960" y="332" class="card-text" fill="#86efac">≤ 15 qubits → QAOA</text>
+    <text x="960" y="354" class="card-text" fill="#fcd34d">&gt; 15 qubits → HiGHS MILP</text>
+    <text x="960" y="376" class="card-text">Invalid / timeout → exact fallback</text>
+    <rect class="inner" x="960" y="391" width="176" height="31" rx="6"/>
+    <text x="972" y="411" class="mono">router.py · policy</text>
+
+    <!-- Solvers -->
+    <rect class="card" x="452" y="478" width="338" height="186" rx="10"/>
+    <text x="472" y="508" class="card-title">Quantum path · near-term instances</text>
+    <rect class="inner" x="472" y="528" width="142" height="108" rx="7"/>
+    <text x="486" y="552" class="card-title" fill="#7dd3fc">Transferred QAOA</text>
+    <text x="486" y="576" class="card-text">p = 2, CVaR</text>
+    <text x="486" y="597" class="card-text">Aer sampling</text>
+    <text x="486" y="618" class="card-text">0-shot inference</text>
+    <rect class="inner" x="630" y="528" width="142" height="108" rx="7"/>
+    <text x="644" y="552" class="card-title" fill="#fcd34d">Classical refs</text>
+    <text x="644" y="576" class="card-text">Enumeration / brute force</text>
+    <text x="644" y="597" class="card-text">Greedy / annealing</text>
+    <text x="644" y="618" class="card-text">Exact agreement check</text>
+
+    <rect class="card" x="818" y="478" width="338" height="186" rx="10"/>
+    <text x="838" y="508" class="card-title">Scaled path · deterministic fallback</text>
+    <rect class="inner" x="838" y="528" width="142" height="108" rx="7"/>
+    <text x="852" y="552" class="card-title" fill="#fcd34d">HiGHS MILP</text>
+    <text x="852" y="576" class="card-text">Constraint-aware</text>
+    <text x="852" y="597" class="card-text">Large instance path</text>
+    <text x="852" y="618" class="card-text">Fast deterministic result</text>
+    <rect class="inner" x="996" y="528" width="142" height="108" rx="7"/>
+    <text x="1010" y="552" class="card-title" fill="#86efac">Output candidate</text>
+    <text x="1010" y="576" class="card-text">Decode bitstring</text>
+    <text x="1010" y="597" class="card-text">Rank valid schedules</text>
+    <text x="1010" y="618" class="card-text">Record fallback reason</text>
+  </g>
+
+  <!-- Trusted output -->
+  <g filter="url(#shadow)">
+    <rect class="panel" x="1228" y="160" width="308" height="560" rx="16"/>
+    <rect x="1228" y="160" width="308" height="5" rx="2.5" fill="#34d399"/>
+    <text x="1252" y="198" class="card-title">Verified delivery</text>
+    <text x="1252" y="220" class="small">No schedule is returned before rechecking it</text>
+
+    <rect class="card" x="1252" y="250" width="260" height="150" rx="10"/>
+    <text x="1272" y="280" class="card-title">4  Independent verifier</text>
+    <text x="1272" y="310" class="card-text">Recompute cascaded channel gain</text>
+    <text x="1272" y="331" class="card-text">Check achieved SNR ≥ target</text>
+    <text x="1272" y="352" class="card-text">Check power ≤ 45 dBm cap</text>
+    <text x="1272" y="378" class="mono">ris_core.py · /api/verify</text>
+
+    <rect class="card" x="1252" y="424" width="260" height="132" rx="10"/>
+    <text x="1272" y="454" class="card-title">5  Schedule contract</text>
+    <text x="1272" y="484" class="card-text">Slots, users, power and energy</text>
+    <text x="1272" y="505" class="card-text">Solver status and fallback reason</text>
+    <text x="1272" y="526" class="card-text">Savings, airtime and audit hash</text>
+
+    <rect class="inner" x="1252" y="580" width="260" height="98" rx="10"/>
+    <text x="1272" y="608" class="card-title" fill="#86efac">Operational evidence</text>
+    <text x="1272" y="632" class="card-text">Audit log · explain endpoint</text>
+    <text x="1272" y="653" class="card-text">Optional local LM Studio</text>
+    <text x="1272" y="672" class="mono">results/ · audit_log.jsonl</text>
+  </g>
+
+  <!-- Main flow -->
+  <path class="flow-blue" d="M364 466 H424"/>
+  <text x="372" y="451" class="label">REQUEST</text>
+  <path class="flow-blue" d="M666 345 H696"/>
+  <path class="flow-blue" d="M910 345 H940"/>
+  <path class="flow-green" d="M1048 440 V478"/>
+  <path class="flow-green" d="M790 571 H818"/>
+  <path class="flow-green" d="M1156 571 H1194 Q1210 571 1210 520 H1228"/>
+  <text x="1160" y="554" class="label">CANDIDATE</text>
+  <path class="flow-green" d="M1194 520 H1228"/>
+  <text x="1180" y="505" class="label">VERIFY</text>
+
+  <!-- Fallback / verification feedback -->
+  <path class="flow-amber" d="M1300 400 V424"/>
+  <path class="flow-dashed" d="M1252 486 H1204 V382 H1156"/>
+  <text x="1166" y="373" class="label" fill="#fbbf24">REJECT → FALLBACK</text>
+
+  <!-- Offline evidence lane -->
+  <g filter="url(#shadow)">
+    <rect class="panel" x="64" y="778" width="1472" height="160" rx="16"/>
+    <rect x="64" y="778" width="1472" height="4" rx="2" fill="#475569"/>
+    <text x="88" y="814" class="section">OFFLINE BUILD, EVALUATION AND REPRODUCIBILITY</text>
+    <text x="88" y="840" class="small">The online app consumes frozen instances; evaluation creates the evidence used by the dashboard.</text>
+
+    <rect class="inner" x="88" y="862" width="270" height="52" rx="8"/>
+    <text x="106" y="885" class="card-title">Build instance</text>
+    <text x="106" y="903" class="mono">scripts/build_instance.py</text>
+    <rect class="inner" x="400" y="862" width="270" height="52" rx="8"/>
+    <text x="418" y="885" class="card-title">Evaluate methods</text>
+    <text x="418" y="903" class="mono">qris.evaluate · pytest</text>
+    <rect class="inner" x="712" y="862" width="270" height="52" rx="8"/>
+    <text x="730" y="885" class="card-title">Persist evidence</text>
+    <text x="730" y="903" class="mono">results/eval_*.json</text>
+    <rect class="inner" x="1024" y="862" width="270" height="52" rx="8"/>
+    <text x="1042" y="885" class="card-title">Dashboard reads</text>
+    <text x="1042" y="903" class="mono">/api/results · /api/formulation</text>
+    <rect class="inner" x="1336" y="862" width="176" height="52" rx="8"/>
+    <text x="1354" y="885" class="card-title">Reproduce</text>
+    <text x="1354" y="903" class="mono">reproduce.py</text>
+
+    <path class="flow-dashed" d="M358 888 H400"/>
+    <path class="flow-dashed" d="M670 888 H712"/>
+    <path class="flow-dashed" d="M982 888 H1024"/>
+    <path class="flow-dashed" d="M1294 888 H1336"/>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(1160 117)">
+    <line x1="0" y1="0" x2="28" y2="0" stroke="#60a5fa" stroke-width="2.4"/>
+    <text x="38" y="4" class="small">request / data</text>
+    <line x1="128" y1="0" x2="156" y2="0" stroke="#34d399" stroke-width="2.4"/>
+    <text x="166" y="4" class="small">decision / result</text>
+  </g>
+</svg>
