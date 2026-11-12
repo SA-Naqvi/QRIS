@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Architecture Viewer</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #08111f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      color: #f8fafc;
+    }
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      color: #38bdf8;
+    }
+    .header p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    #diagram {
+      background: #0d1829;
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid #1e293b;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Q-RIS System Architecture & Workflow Pipeline</h1>
+    <p>Energy-Aware RIS Reflector Scheduling for 6G Network Infrastructure</p>
+  </div>
+  <div id="diagram" class="mermaid">
+flowchart LR
+    %% Global Styling
+    classDef domainStyle fill:#0f231c,stroke:#10b981,stroke-width:2px,color:#f8fafc;
+    classDef quboStyle fill:#1e1b2e,stroke:#a855f7,stroke-width:2px,color:#f8fafc;
+    classDef routerStyle fill:#18283f,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
+    classDef quantumStyle fill:#2e1065,stroke:#c084fc,stroke-width:2px,color:#f8fafc;
+    classDef classicalStyle fill:#172554,stroke:#60a5fa,stroke-width:2px,color:#f8fafc;
+    classDef verifyStyle fill:#022c22,stroke:#34d399,stroke-width:2px,color:#f8fafc;
+    classDef appStyle fill:#1c1917,stroke:#fbbf24,stroke-width:2px,color:#f8fafc;
+
+    subgraph S1 ["1. Network Physics & Input"]
+        CH["6G Wireless Physics<br/>• BS (1 Tx, 45 dBm cap)<br/>• 128-Element Passive RIS<br/>• K=3 Users (Rayleigh/Rician)"]:::domainStyle
+        CODE["Codebook Generator<br/>• 3 Macro Phase Patterns<br/>• Feasibility Pruned (< 45 dBm)"]:::domainStyle
+        CH --> CODE
+    end
+
+    subgraph S2 ["2. Mathematical Formulation"]
+        CONTRACT["Decision Contract v1.0.0<br/>Strict JSON Request Schema"]:::quboStyle
+        QUBO["13-Qubit Ising Hamiltonian<br/>• User Assignments: q_k,r<br/>• Slot Activations: u_r<br/>• Penalty Theorem: A, B > 1.80"]:::quboStyle
+        CODE --> CONTRACT --> QUBO
+    end
+
+    subgraph S3 ["3. Adaptive Solver Router"]
+        ROUTER{"Solver Router<br/>Qubit Gate"}:::routerStyle
+        QUBO --> ROUTER
+    end
+
+    subgraph S4 ["4. Hybrid Optimization Engines"]
+        direction TB
+        subgraph Q_ENG ["Quantum Pipeline (<= 15 Qubits)"]
+            TRANSFER["Zero-Shot Angle Transfer<br/>• Offline Angles (gamma*, beta*)<br/>• 0 Online Training Shots<br/>• 13.5 ms Solve Time"]:::quantumStyle
+            QAOA["QAOA Circuit (p=1, 2)<br/>CVaR Aggregation (alpha=0.05)<br/>16.4x Concentration Lift"]:::quantumStyle
+            TRANSFER --> QAOA
+        end
+        subgraph C_ENG ["Classical Fallbacks & Benchmark"]
+            EXACT["3 Exact Classical Solvers<br/>Brute-Force, NumPy, CPLEX<br/>(Ground-Truth Optimum: 0.2879)"]:::classicalStyle
+            MILP["HiGHS MILP Solver<br/>Linear Scaled Fallback<br/>(K=100 in 10.9 ms)"]:::classicalStyle
+        end
+        ROUTER -->|"Small Problem"| TRANSFER
+        ROUTER -->|"Certification"| EXACT
+        ROUTER -->|"Large Scale"| MILP
+    end
+
+    subgraph S5 ["5. Physics Verification & Audit"]
+        DECODE["Bitstring Decoder<br/>Maps to Multi-Slot Schedule"]:::verifyStyle
+        VERIFY{"Physical SNR Check<br/>Recomputed on Raw Channels<br/>(100% Pass Rate)"}:::verifyStyle
+        AUDIT["Persistent Audit Store<br/>results/audit_log.jsonl<br/>(Cryptographic Run Hash)"]:::verifyStyle
+        QAOA --> DECODE
+        EXACT --> DECODE
+        MILP --> DECODE
+        DECODE --> VERIFY
+        VERIFY --> AUDIT
+    end
+
+    subgraph S6 ["6. Operations & Presentation"]
+        AGENT["LangGraph Agent Tool<br/>schedule_ris_network_tool"]:::appStyle
+        LLM["Local LLM Explainer<br/>Qwen3 via LM Studio"]:::appStyle
+        DASH["Full-Stack UI Dashboard<br/>• RIS Phase Visualizer<br/>• 5 Benchmark SVG Charts<br/>• Live SSE QAOA Workbench"]:::appStyle
+        AUDIT --> AGENT --> LLM --> DASH
+        VERIFY --> DASH
+    end
+
+    MOBILITY["Dynamic Mobility Events<br/>Frame 0 (3U) -> Frame 1 (4U) -> Frame 2 (5U)"]:::domainStyle
+    MOBILITY -.->|"Trigger Re-solve"| CONTRACT
+  </div>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', flowchart: { useMaxWidth: false, htmlLabels: true } });
+  </script>
+</body>
+</html>
