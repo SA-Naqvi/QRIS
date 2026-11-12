@@ -1,0 +1,1 @@
+{"source": "lmstudio", "model": "qwen/qwen3-8b", "text": "1. User 1 uses Slot 1 with pattern 0, and User 2 and User 3 share Slot 2 with patterns 1.  \n2. This scheduling saves 3.91 mJ compared to the baseline of 6.69 mJ.  \n3. The extra slot costs one pattern switch (time), which is equivalent to 0.46 mJ.  \n4. No user is dropped in this scheduling decision."}

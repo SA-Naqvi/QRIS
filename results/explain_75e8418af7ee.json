@@ -1,0 +1,1 @@
+{"source": "lmstudio", "model": "qwen3-4b", "text": "In the scheduling decision, Slot 1 serves user 1 and Slot 2 serves user 2 and user 3. This approach saves 3.91 mJ compared to the baseline. The extra slot costs one pattern switch (time), but no energy is added beyond what is already accounted for. No user is dropped."}

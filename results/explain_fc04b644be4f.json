@@ -1,0 +1,1 @@
+{"source": "lmstudio", "model": "qwen3-8b", "text": "1. User 1 uses Slot 1, and User 2 and User 3 use Slot 2.  \n2. This scheduling saves 3.91 mJ compared to the baseline.  \n3. The extra slot costs an additional 0.46 mJ.  \n4. No user is dropped in this scheduling decision."}

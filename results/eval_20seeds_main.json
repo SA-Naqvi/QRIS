@@ -1,0 +1,1292 @@
+{
+  "p1_mean": {
+    "reps": 1,
+    "cvar": null,
+    "n_seeds": 20,
+    "mean_p_valid": 0.023095703125,
+    "se_p_valid": 0.0057194763196313616,
+    "mean_p_opt": 0.0009765625,
+    "se_p_opt": 0.00034707942056196815,
+    "found_optimum_rate": 0.45,
+    "found_optimum_count": 9,
+    "mean_rel_gap": 0.11494603774714628,
+    "median_rel_gap": 0.00012250148226474882,
+    "runs": [
+      {
+        "seed": 0,
+        "p_valid": 0.03125,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 33,
+        "wall_s": 2.5666490999865346
+      },
+      {
+        "seed": 1,
+        "p_valid": 0.009765625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.376274715653365,
+        "rel_gap": 0.2144873077889803,
+        "nfev": 29,
+        "wall_s": 3.1713540999917313
+      },
+      {
+        "seed": 2,
+        "p_valid": 0.03515625,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 36,
+        "wall_s": 3.0519940000376664
+      },
+      {
+        "seed": 3,
+        "p_valid": 0.0029296875,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 37,
+        "wall_s": 3.741407399997115
+      },
+      {
+        "seed": 4,
+        "p_valid": 0.041015625,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 34,
+        "wall_s": 3.011601900041569
+      },
+      {
+        "seed": 5,
+        "p_valid": 0.001953125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.376274715653365,
+        "rel_gap": 0.2144873077889803,
+        "nfev": 39,
+        "wall_s": 2.683771100011654
+      },
+      {
+        "seed": 6,
+        "p_valid": 0.0341796875,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 35,
+        "wall_s": 2.83379150001565
+      },
+      {
+        "seed": 7,
+        "p_valid": 0.099609375,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.6729047523466023,
+        "rel_gap": 0.32118875983690737,
+        "nfev": 31,
+        "wall_s": 3.738465800008271
+      },
+      {
+        "seed": 8,
+        "p_valid": 0.0,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": null,
+        "rel_gap": null,
+        "nfev": 35,
+        "wall_s": 2.529153200041037
+      },
+      {
+        "seed": 9,
+        "p_valid": 0.0341796875,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 28,
+        "wall_s": 3.1822445999714546
+      },
+      {
+        "seed": 10,
+        "p_valid": 0.0478515625,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 33,
+        "wall_s": 2.982778999954462
+      },
+      {
+        "seed": 11,
+        "p_valid": 0.0009765625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 0.44668359215096315,
+        "rel_gap": -0.83932244886656,
+        "nfev": 28,
+        "wall_s": 2.7212303000269458
+      },
+      {
+        "seed": 12,
+        "p_valid": 0.0009765625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 0.0,
+        "rel_gap": -1.0,
+        "nfev": 28,
+        "wall_s": 2.4592854999937117
+      },
+      {
+        "seed": 13,
+        "p_valid": 0.0029296875,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 6.8356284471623265,
+        "rel_gap": 1.4588591536555136,
+        "nfev": 30,
+        "wall_s": 2.7704322999925353
+      },
+      {
+        "seed": 14,
+        "p_valid": 0.0419921875,
+        "p_optimal": 0.005859375,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 33,
+        "wall_s": 3.0137837999500334
+      },
+      {
+        "seed": 15,
+        "p_valid": 0.0009765625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 0.4652894033597825,
+        "rel_gap": -0.8326297110216608,
+        "nfev": 33,
+        "wall_s": 2.6671472000307404
+      },
+      {
+        "seed": 16,
+        "p_valid": 0.0341796875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 33,
+        "wall_s": 2.7918763000052422
+      },
+      {
+        "seed": 17,
+        "p_valid": 0.0400390625,
+        "p_optimal": 0.00390625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 31,
+        "wall_s": 2.9394421000033617
+      },
+      {
+        "seed": 18,
+        "p_valid": 0.0009765625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 6.538998410469089,
+        "rel_gap": 1.3521577016075863,
+        "nfev": 35,
+        "wall_s": 2.7645270000211895
+      },
+      {
+        "seed": 19,
+        "p_valid": 0.0009765625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 6.073709007109307,
+        "rel_gap": 1.1847874126292472,
+        "nfev": 35,
+        "wall_s": 2.513023500039708
+      }
+    ]
+  },
+  "p1_cvar": {
+    "reps": 1,
+    "cvar": 0.05,
+    "n_seeds": 20,
+    "mean_p_valid": 0.077490234375,
+    "se_p_valid": 0.014801027311427406,
+    "mean_p_opt": 0.001806640625,
+    "se_p_opt": 0.0004024911804330344,
+    "found_optimum_rate": 0.7,
+    "found_optimum_count": 14,
+    "mean_rel_gap": 0.0618402248895387,
+    "median_rel_gap": 0.00012250148226474882,
+    "runs": [
+      {
+        "seed": 0,
+        "p_valid": 0.01171875,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.6729047523466023,
+        "rel_gap": 0.32118875983690737,
+        "nfev": 30,
+        "wall_s": 3.4659660999896005
+      },
+      {
+        "seed": 1,
+        "p_valid": 0.0390625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 30,
+        "wall_s": 3.704215399979148
+      },
+      {
+        "seed": 2,
+        "p_valid": 0.0546875,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 24,
+        "wall_s": 3.775202699995134
+      },
+      {
+        "seed": 3,
+        "p_valid": 0.0810546875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 34,
+        "wall_s": 3.7104286000248976
+      },
+      {
+        "seed": 4,
+        "p_valid": 0.080078125,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 29,
+        "wall_s": 3.7954861000180244
+      },
+      {
+        "seed": 5,
+        "p_valid": 0.20703125,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 39,
+        "wall_s": 3.5900818000081927
+      },
+      {
+        "seed": 6,
+        "p_valid": 0.0771484375,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 31,
+        "wall_s": 3.9041978999739513
+      },
+      {
+        "seed": 7,
+        "p_valid": 0.2119140625,
+        "p_optimal": 0.00390625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 28,
+        "wall_s": 3.624084600014612
+      },
+      {
+        "seed": 8,
+        "p_valid": 0.03125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.6729047523466023,
+        "rel_gap": 0.32118875983690737,
+        "nfev": 28,
+        "wall_s": 4.04426210001111
+      },
+      {
+        "seed": 9,
+        "p_valid": 0.07421875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 30,
+        "wall_s": 3.149560699996073
+      },
+      {
+        "seed": 10,
+        "p_valid": 0.083984375,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 29,
+        "wall_s": 3.5980587000376545
+      },
+      {
+        "seed": 11,
+        "p_valid": 0.0185546875,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.6729047523466023,
+        "rel_gap": 0.32118875983690737,
+        "nfev": 31,
+        "wall_s": 4.247870500024874
+      },
+      {
+        "seed": 12,
+        "p_valid": 0.1455078125,
+        "p_optimal": 0.00390625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 30,
+        "wall_s": 4.032526800001506
+      },
+      {
+        "seed": 13,
+        "p_valid": 0.01171875,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 2.3393080539689985,
+        "rel_gap": -0.1585222827449645,
+        "nfev": 31,
+        "wall_s": 4.4691742999712005
+      },
+      {
+        "seed": 14,
+        "p_valid": 0.0634765625,
+        "p_optimal": 0.005859375,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 22,
+        "wall_s": 3.0677866999758407
+      },
+      {
+        "seed": 15,
+        "p_valid": 0.212890625,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 32,
+        "wall_s": 3.729328399989754
+      },
+      {
+        "seed": 16,
+        "p_valid": 0.068359375,
+        "p_optimal": 0.0048828125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 28,
+        "wall_s": 3.8071501000085846
+      },
+      {
+        "seed": 17,
+        "p_valid": 0.0478515625,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 33,
+        "wall_s": 3.880002499965485
+      },
+      {
+        "seed": 18,
+        "p_valid": 0.009765625,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 28,
+        "wall_s": 4.193614699994214
+      },
+      {
+        "seed": 19,
+        "p_valid": 0.01953125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.6729047523466023,
+        "rel_gap": 0.32118875983690737,
+        "nfev": 26,
+        "wall_s": 4.511401899973862
+      }
+    ]
+  },
+  "p2_mean": {
+    "reps": 2,
+    "cvar": null,
+    "n_seeds": 20,
+    "mean_p_valid": 0.03994140625,
+    "se_p_valid": 0.005292202465651574,
+    "mean_p_opt": 0.001171875,
+    "se_p_opt": 0.0003136543236511587,
+    "found_optimum_rate": 0.6,
+    "found_optimum_count": 12,
+    "mean_rel_gap": 0.13229597143015845,
+    "median_rel_gap": 0.00012250148226474882,
+    "runs": [
+      {
+        "seed": 0,
+        "p_valid": 0.0439453125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 43,
+        "wall_s": 3.3903280000085942
+      },
+      {
+        "seed": 1,
+        "p_valid": 0.080078125,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 47,
+        "wall_s": 3.6610816000029445
+      },
+      {
+        "seed": 2,
+        "p_valid": 0.0029296875,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 6.8356284471623265,
+        "rel_gap": 1.4588591536555136,
+        "nfev": 46,
+        "wall_s": 3.509150600002613
+      },
+      {
+        "seed": 3,
+        "p_valid": 0.0322265625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.6729047523466023,
+        "rel_gap": 0.32118875983690737,
+        "nfev": 42,
+        "wall_s": 4.498828499985393
+      },
+      {
+        "seed": 4,
+        "p_valid": 0.021484375,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 53,
+        "wall_s": 4.609767600020859
+      },
+      {
+        "seed": 5,
+        "p_valid": 0.0625,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 39,
+        "wall_s": 3.4061470999731682
+      },
+      {
+        "seed": 6,
+        "p_valid": 0.1025390625,
+        "p_optimal": 0.0048828125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 40,
+        "wall_s": 4.072746500023641
+      },
+      {
+        "seed": 7,
+        "p_valid": 0.0341796875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 38,
+        "wall_s": 4.474401400017086
+      },
+      {
+        "seed": 8,
+        "p_valid": 0.0625,
+        "p_optimal": 0.00390625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 44,
+        "wall_s": 3.4423279999755323
+      },
+      {
+        "seed": 9,
+        "p_valid": 0.033203125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 50,
+        "wall_s": 3.1318161000381224
+      },
+      {
+        "seed": 10,
+        "p_valid": 0.0126953125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.376274715653365,
+        "rel_gap": 0.2144873077889803,
+        "nfev": 48,
+        "wall_s": 3.9129354000324383
+      },
+      {
+        "seed": 11,
+        "p_valid": 0.03125,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 44,
+        "wall_s": 3.669552500010468
+      },
+      {
+        "seed": 12,
+        "p_valid": 0.048828125,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 50,
+        "wall_s": 3.5979083999991417
+      },
+      {
+        "seed": 13,
+        "p_valid": 0.033203125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.6729047523466023,
+        "rel_gap": 0.32118875983690737,
+        "nfev": 38,
+        "wall_s": 4.333188200020231
+      },
+      {
+        "seed": 14,
+        "p_valid": 0.0107421875,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 2.7859916461199616,
+        "rel_gap": 0.0021552683884754806,
+        "nfev": 40,
+        "wall_s": 4.102112100052182
+      },
+      {
+        "seed": 15,
+        "p_valid": 0.03125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 37,
+        "wall_s": 3.2693551999982446
+      },
+      {
+        "seed": 16,
+        "p_valid": 0.037109375,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 44,
+        "wall_s": 3.283244199992623
+      },
+      {
+        "seed": 17,
+        "p_valid": 0.0322265625,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 52,
+        "wall_s": 3.6000546000432223
+      },
+      {
+        "seed": 18,
+        "p_valid": 0.0546875,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 39,
+        "wall_s": 3.62963659997331
+      },
+      {
+        "seed": 19,
+        "p_valid": 0.03125,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 43,
+        "wall_s": 3.2245668999967165
+      }
+    ]
+  },
+  "p2_cvar": {
+    "reps": 2,
+    "cvar": 0.05,
+    "n_seeds": 20,
+    "mean_p_valid": 0.094287109375,
+    "se_p_valid": 0.017732140488529058,
+    "mean_p_opt": 0.002392578125,
+    "se_p_opt": 0.0005989634544915984,
+    "found_optimum_rate": 0.7,
+    "found_optimum_count": 14,
+    "mean_rel_gap": 0.04320418755845334,
+    "median_rel_gap": 0.00012250148226474882,
+    "runs": [
+      {
+        "seed": 0,
+        "p_valid": 0.0810546875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 38,
+        "wall_s": 4.19949979998637
+      },
+      {
+        "seed": 1,
+        "p_valid": 0.234375,
+        "p_optimal": 0.005859375,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 40,
+        "wall_s": 3.1502408999949694
+      },
+      {
+        "seed": 2,
+        "p_valid": 0.1787109375,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.6729047523466023,
+        "rel_gap": 0.32118875983690737,
+        "nfev": 39,
+        "wall_s": 3.873296700010542
+      },
+      {
+        "seed": 3,
+        "p_valid": 0.0244140625,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 39,
+        "wall_s": 4.317958100000396
+      },
+      {
+        "seed": 4,
+        "p_valid": 0.037109375,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 45,
+        "wall_s": 5.357604500022717
+      },
+      {
+        "seed": 5,
+        "p_valid": 0.072265625,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 44,
+        "wall_s": 4.279843700001948
+      },
+      {
+        "seed": 6,
+        "p_valid": 0.15234375,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 42,
+        "wall_s": 3.96158960001776
+      },
+      {
+        "seed": 7,
+        "p_valid": 0.0947265625,
+        "p_optimal": 0.0107421875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 47,
+        "wall_s": 4.30053060001228
+      },
+      {
+        "seed": 8,
+        "p_valid": 0.3046875,
+        "p_optimal": 0.0048828125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 44,
+        "wall_s": 3.5552201000391506
+      },
+      {
+        "seed": 9,
+        "p_valid": 0.0048828125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 42,
+        "wall_s": 3.621898799960036
+      },
+      {
+        "seed": 10,
+        "p_valid": 0.00390625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.376274715653365,
+        "rel_gap": 0.2144873077889803,
+        "nfev": 37,
+        "wall_s": 4.0674405000172555
+      },
+      {
+        "seed": 11,
+        "p_valid": 0.0419921875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 43,
+        "wall_s": 5.116508000006434
+      },
+      {
+        "seed": 12,
+        "p_valid": 0.0908203125,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 35,
+        "wall_s": 4.369848900008947
+      },
+      {
+        "seed": 13,
+        "p_valid": 0.171875,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 43,
+        "wall_s": 4.127806700009387
+      },
+      {
+        "seed": 14,
+        "p_valid": 0.001953125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 43,
+        "wall_s": 4.515138800023124
+      },
+      {
+        "seed": 15,
+        "p_valid": 0.072265625,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 33,
+        "wall_s": 3.8421451000031084
+      },
+      {
+        "seed": 16,
+        "p_valid": 0.087890625,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 37,
+        "wall_s": 3.4725924000376835
+      },
+      {
+        "seed": 17,
+        "p_valid": 0.0537109375,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 39,
+        "wall_s": 4.048059199994896
+      },
+      {
+        "seed": 18,
+        "p_valid": 0.0712890625,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 35,
+        "wall_s": 3.5960425999946892
+      },
+      {
+        "seed": 19,
+        "p_valid": 0.10546875,
+        "p_optimal": 0.0048828125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 30,
+        "wall_s": 3.580549699952826
+      }
+    ]
+  },
+  "p3_mean": {
+    "reps": 3,
+    "cvar": null,
+    "n_seeds": 20,
+    "mean_p_valid": 0.03984375,
+    "se_p_valid": 0.006053443871643152,
+    "mean_p_opt": 0.0017578125,
+    "se_p_opt": 0.0006240998863758445,
+    "found_optimum_rate": 0.6,
+    "found_optimum_count": 12,
+    "mean_rel_gap": 0.04356264582915241,
+    "median_rel_gap": 0.00012250148226474882,
+    "runs": [
+      {
+        "seed": 0,
+        "p_valid": 0.04296875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 71,
+        "wall_s": 4.026629599975422
+      },
+      {
+        "seed": 1,
+        "p_valid": 0.0615234375,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 87,
+        "wall_s": 5.258380900020711
+      },
+      {
+        "seed": 2,
+        "p_valid": 0.005859375,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 2.7859916461199616,
+        "rel_gap": 0.0021552683884754806,
+        "nfev": 61,
+        "wall_s": 3.3150887999800034
+      },
+      {
+        "seed": 3,
+        "p_valid": 0.0400390625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 56,
+        "wall_s": 5.28908550000051
+      },
+      {
+        "seed": 4,
+        "p_valid": 0.087890625,
+        "p_optimal": 0.005859375,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 61,
+        "wall_s": 4.256642299995292
+      },
+      {
+        "seed": 5,
+        "p_valid": 0.0263671875,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 52,
+        "wall_s": 3.202757599996403
+      },
+      {
+        "seed": 6,
+        "p_valid": 0.107421875,
+        "p_optimal": 0.01171875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 64,
+        "wall_s": 4.414922700030729
+      },
+      {
+        "seed": 7,
+        "p_valid": 0.076171875,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 64,
+        "wall_s": 3.8758532000356354
+      },
+      {
+        "seed": 8,
+        "p_valid": 0.0166015625,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 73,
+        "wall_s": 4.497227300016675
+      },
+      {
+        "seed": 9,
+        "p_valid": 0.0078125,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 66,
+        "wall_s": 4.744880700018257
+      },
+      {
+        "seed": 10,
+        "p_valid": 0.0087890625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 72,
+        "wall_s": 4.057105399959255
+      },
+      {
+        "seed": 11,
+        "p_valid": 0.05859375,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 62,
+        "wall_s": 4.005604400008451
+      },
+      {
+        "seed": 12,
+        "p_valid": 0.0244140625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 89,
+        "wall_s": 4.317275899986271
+      },
+      {
+        "seed": 13,
+        "p_valid": 0.04296875,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 67,
+        "wall_s": 4.3758090999908745
+      },
+      {
+        "seed": 14,
+        "p_valid": 0.0302734375,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 58,
+        "wall_s": 4.013494400016498
+      },
+      {
+        "seed": 15,
+        "p_valid": 0.01953125,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 85,
+        "wall_s": 5.213281799980905
+      },
+      {
+        "seed": 16,
+        "p_valid": 0.0302734375,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 56,
+        "wall_s": 3.773060899984557
+      },
+      {
+        "seed": 17,
+        "p_valid": 0.0263671875,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.376274715653365,
+        "rel_gap": 0.2144873077889803,
+        "nfev": 55,
+        "wall_s": 2.3680936000309885
+      },
+      {
+        "seed": 18,
+        "p_valid": 0.041015625,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 55,
+        "wall_s": 2.6156949999858625
+      },
+      {
+        "seed": 19,
+        "p_valid": 0.0419921875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 69,
+        "wall_s": 3.226823000004515
+      }
+    ]
+  },
+  "p3_cvar": {
+    "reps": 3,
+    "cvar": 0.05,
+    "n_seeds": 20,
+    "mean_p_valid": 0.083447265625,
+    "se_p_valid": 0.015799338831019666,
+    "mean_p_opt": 0.0037109375,
+    "se_p_opt": 0.001094355594798123,
+    "found_optimum_rate": 0.75,
+    "found_optimum_count": 15,
+    "mean_rel_gap": 0.021767706927781773,
+    "median_rel_gap": 0.00012250148226474882,
+    "runs": [
+      {
+        "seed": 0,
+        "p_valid": 0.052734375,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.076970590813933,
+        "rel_gap": 0.10682395353019183,
+        "nfev": 51,
+        "wall_s": 2.851537799986545
+      },
+      {
+        "seed": 1,
+        "p_valid": 0.0654296875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 44,
+        "wall_s": 2.677308799989987
+      },
+      {
+        "seed": 2,
+        "p_valid": 0.08203125,
+        "p_optimal": 0.0048828125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 48,
+        "wall_s": 2.938731200003531
+      },
+      {
+        "seed": 3,
+        "p_valid": 0.0087890625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 55,
+        "wall_s": 3.230153800046537
+      },
+      {
+        "seed": 4,
+        "p_valid": 0.111328125,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 47,
+        "wall_s": 2.9567673999699764
+      },
+      {
+        "seed": 5,
+        "p_valid": 0.052734375,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 49,
+        "wall_s": 4.507857899996452
+      },
+      {
+        "seed": 6,
+        "p_valid": 0.1044921875,
+        "p_optimal": 0.00390625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 52,
+        "wall_s": 5.84324660000857
+      },
+      {
+        "seed": 7,
+        "p_valid": 0.0419921875,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 54,
+        "wall_s": 6.199004599999171
+      },
+      {
+        "seed": 8,
+        "p_valid": 0.009765625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 50,
+        "wall_s": 5.530954300018493
+      },
+      {
+        "seed": 9,
+        "p_valid": 0.00390625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 3.082621682813199,
+        "rel_gap": 0.10885672043640257,
+        "nfev": 52,
+        "wall_s": 4.486855700029992
+      },
+      {
+        "seed": 10,
+        "p_valid": 0.0087890625,
+        "p_optimal": 0.0,
+        "found_optimum": false,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 53,
+        "wall_s": 5.666059699957259
+      },
+      {
+        "seed": 11,
+        "p_valid": 0.248046875,
+        "p_optimal": 0.017578125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 47,
+        "wall_s": 5.0332192000350915
+      },
+      {
+        "seed": 12,
+        "p_valid": 0.0537109375,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 51,
+        "wall_s": 5.9633394999546
+      },
+      {
+        "seed": 13,
+        "p_valid": 0.24609375,
+        "p_optimal": 0.0126953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 51,
+        "wall_s": 4.926475999993272
+      },
+      {
+        "seed": 14,
+        "p_valid": 0.068359375,
+        "p_optimal": 0.0009765625,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 64,
+        "wall_s": 6.403331600013189
+      },
+      {
+        "seed": 15,
+        "p_valid": 0.0419921875,
+        "p_optimal": 0.0029296875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 53,
+        "wall_s": 5.294448300031945
+      },
+      {
+        "seed": 16,
+        "p_valid": 0.1298828125,
+        "p_optimal": 0.0107421875,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 49,
+        "wall_s": 5.829522399988491
+      },
+      {
+        "seed": 17,
+        "p_valid": 0.1015625,
+        "p_optimal": 0.001953125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 58,
+        "wall_s": 5.753351900028065
+      },
+      {
+        "seed": 18,
+        "p_valid": 0.06640625,
+        "p_optimal": 0.0078125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 52,
+        "wall_s": 5.570200099959038
+      },
+      {
+        "seed": 19,
+        "p_valid": 0.1708984375,
+        "p_optimal": 0.0048828125,
+        "found_optimum": true,
+        "energy_mJ": 2.780340554120696,
+        "rel_gap": 0.00012250148226474882,
+        "nfev": 47,
+        "wall_s": 4.806836700008716
+      }
+    ]
+  }
+}

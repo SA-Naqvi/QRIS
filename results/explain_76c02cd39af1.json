@@ -1,0 +1,1 @@
+{"source": "lmstudio", "model": "qwen3-4b", "text": "Slot 1 serves user 1 with pattern 0 at 33.7 dBm, and Slot 2 serves user 2 with pattern 1 at 11.1 dBm and user 3 with pattern 1 at 26.5 dBm. This approach saves 3.91 mJ compared to the baseline. The extra slot costs 0.46 mJ. No user is dropped."}
